@@ -4,8 +4,9 @@ import {defineConfig} from "eslint/config";
 
 export default defineConfig([
   {ignores: ["dist/"]},
-  {files: ["**/*.{js,ts}"], plugins: {js}, extends: ["js/recommended"]},
+  {files: ["**/*.{js,mjs,ts}"], plugins: {js}, extends: ["js/recommended"]},
   {files: ["src/**/*.{js,ts}"], languageOptions: {globals: globals.browser}},
-  {languageOptions: {ecmaVersion: 2019, sourceType: "module"}},
+  {files: ["scripts/**/*.mjs", "test/**/*.js"], languageOptions: {globals: globals.node}},
+  {languageOptions: {ecmaVersion: 2022, sourceType: "module"}},
   {files: ["rollup.config.js"], languageOptions: {ecmaVersion: 2026}}
 ]);
